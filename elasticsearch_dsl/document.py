@@ -1,4 +1,5 @@
 import collections
+import collections.abc
 from fnmatch import fnmatch
 
 from elasticsearch.exceptions import NotFoundError, RequestError
@@ -206,7 +207,7 @@ class Document(ObjectBase):
         es = cls._get_connection(using)
         body = {
             'docs': [
-                doc if isinstance(doc, collections.Mapping) else {'_id': doc}
+                doc if isinstance(doc, collections.abc.Mapping) else {'_id': doc}
                 for doc in docs
             ]
         }

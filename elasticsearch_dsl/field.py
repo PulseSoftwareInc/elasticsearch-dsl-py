@@ -2,6 +2,7 @@ import base64
 import ipaddress
 
 import collections
+import collections.abc
 
 from datetime import date, datetime
 
@@ -17,7 +18,7 @@ unicode = type(u'')
 
 def construct_field(name_or_field, **params):
     # {"type": "text", "analyzer": "snowball"}
-    if isinstance(name_or_field, collections.Mapping):
+    if isinstance(name_or_field, collections.abc.Mapping):
         if params:
             raise ValueError('construct_field() cannot accept parameters when passing in a dict.')
         params = name_or_field.copy()
@@ -191,7 +192,7 @@ class Object(Field):
             return None
 
         # somebody assigned raw dict to the field, we should tolerate that
-        if isinstance(data, collections.Mapping):
+        if isinstance(data, collections.abc.Mapping):
             return data
 
         return data.to_dict()
